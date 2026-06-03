@@ -1,0 +1,26 @@
+name: 'aerospace_predictive_pipeline'
+version: '1.0.0'
+config-version: 2
+
+# Establece el perfil de conexión que buscará dbt Cloud
+profile: 'aerospace_profile'
+
+# Define dónde están las carpetas con nuestros scripts de SQL
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Configuración de las capas analíticas del porfolio (Plata y Oro)
+models:
+  aerospace_predictive_pipeline:
+    staging:
+      +materialized: view      # La Capa Plata se crea como Vistas rápidas en DuckDB
+    marts:
+      +materialized: table     # La Capa Oro se guarda como Tablas físicas listas para la IA

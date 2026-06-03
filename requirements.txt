@@ -1,0 +1,15 @@
+# Infraestructura e Ingesta
+boto3==1.34.0         # Conector oficial para AWS S3 y MinIO
+duckdb==0.10.0        # Motor de base de datos analítica columnar
+duckdb-engine==0.11.0
+
+# Ciencia de Datos e Inteligencia Artificial
+pandas==2.2.0
+numpy==1.26.0
+scikit-learn==1.4.0
+xgboost==2.0.3
+tensorflow==2.15.0    # Para la red neuronal avanzada LSTM
+
+# API de Servicio Web
+Flask==3.0.0
+requests==2.31.0
